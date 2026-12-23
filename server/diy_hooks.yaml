@@ -1,0 +1,191 @@
+# Файл для загрузки в VK Маруся -> Умный дом -> DIY Hooks -> Загрузка описания
+#
+# ПЕРЕД ЗАГРУЗКОЙ замените в этом файле (Ctrl+H):
+#   1) YOUR_USERNAME       -> ваш логин на pythonanywhere.com
+#   2) scp-clock-secret-123 -> ваш секретный API_KEY (такой же, как в flask_app.py)
+#   3) Комната             -> название вашей комнаты в приложении Маруся (по желанию)
+
+- id: 1
+  name: Температура часов
+  description: Показать температуру на индикаторах SCP-CLOCK
+  room: Комната
+  type: devices.types.switch
+  custom_data:
+  capabilities:
+    - type: devices.capabilities.on_off
+      retrievable: false
+      parameters:
+      hooks:
+        on:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "temp"
+            arg: 8
+        off:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "time"
+            arg: 0
+        state:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/state/temp
+          method: GET
+          headers:
+            Authorization: Bearer scp-clock-secret-123
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK
+    hw_version: "1.0"
+    sw_version: "1.0"
+
+- id: 2
+  name: Освещённость часов
+  description: Показать освещённость в люксах на индикаторах SCP-CLOCK
+  room: Комната
+  type: devices.types.switch
+  custom_data:
+  capabilities:
+    - type: devices.capabilities.on_off
+      retrievable: false
+      parameters:
+      hooks:
+        on:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "lux"
+            arg: 8
+        off:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "time"
+            arg: 0
+        state:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/state/lux
+          method: GET
+          headers:
+            Authorization: Bearer scp-clock-secret-123
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK
+    hw_version: "1.0"
+    sw_version: "1.0"
+
+- id: 3
+  name: Все данные часов
+  description: Показать на часах по очереди температуру, люксы, дату и день недели
+  room: Комната
+  type: devices.types.switch
+  custom_data:
+  capabilities:
+    - type: devices.capabilities.on_off
+      retrievable: false
+      parameters:
+      hooks:
+        on:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "all"
+            arg: 4
+        off:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "time"
+            arg: 0
+        state:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/state/all
+          method: GET
+          headers:
+            Authorization: Bearer scp-clock-secret-123
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK
+    hw_version: "1.0"
+    sw_version: "1.0"
+
+- id: 4
+  name: Экран часов
+  description: Включить или погасить дисплей часов SCP-CLOCK
+  room: Комната
+  type: devices.types.light
+  custom_data:
+  capabilities:
+    - type: devices.capabilities.on_off
+      retrievable: true
+      parameters:
+      hooks:
+        on:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "autobright"
+            arg: 0
+        off:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "bright"
+            arg: 0
+        state:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/state/screen
+          method: GET
+          headers:
+            Authorization: Bearer scp-clock-secret-123
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK
+    hw_version: "1.0"
+    sw_version: "1.0"
+
+- id: 5
+  name: Ночной режим часов
+  description: Минимальная ночная яркость экрана SCP-CLOCK
+  room: Комната
+  type: devices.types.switch
+  custom_data:
+  capabilities:
+    - type: devices.capabilities.on_off
+      retrievable: true
+      parameters:
+      hooks:
+        on:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "bright"
+            arg: 1
+        off:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "scp-clock-secret-123"
+            cmd: "autobright"
+            arg: 0
+        state:
+          url: https://YOUR_USERNAME.pythonanywhere.com/hook/state/night
+          method: GET
+          headers:
+            Authorization: Bearer scp-clock-secret-123
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK
+    hw_version: "1.0"
+    sw_version: "1.0"

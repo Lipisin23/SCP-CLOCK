@@ -1,0 +1,78 @@
+# ЭКСПЕРИМЕНТАЛЬНЫЙ файл для проверки, принимает ли VK DIY Hooks блок properties (датчики).
+# Перед загрузкой замените:
+#   YOUR_USERNAME        -> ваш логин на pythonanywhere.com
+#   scp-clock-secret-123 -> ваш API_KEY из flask_app.py
+
+- id: 1
+  name: Температура часов
+  description: Показать температуру на индикаторах SCP-CLOCK
+  room: Комната
+  type: devices.types.switch
+  custom_data:
+  capabilities:
+    - type: devices.capabilities.on_off
+      retrievable: false
+      parameters:
+      hooks:
+        on:
+          url: https://lipisin23.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "SCP-CLOCK-0612"
+            cmd: "temp"
+            arg: 8
+        off:
+          url: https://lipisin23.pythonanywhere.com/hook/cmd
+          method: POST
+          json:
+            key: "SCP-CLOCK-0612"
+            cmd: "time"
+            arg: 0
+        state:
+          url: https://lipisin23.pythonanywhere.com/hook/state/temp
+          method: GET
+          headers:
+            Authorization: Bearer SCP-CLOCK-0612
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK
+    hw_version: "1.0"
+    sw_version: "1.0"
+
+- id: 6
+  name: Датчик часов
+  description: Экспериментальный датчик температуры и освещённости SCP-CLOCK
+  room: Комната
+  type: devices.types.sensor
+  custom_data:
+  properties:
+    - type: devices.properties.float
+      retrievable: true
+      parameters:
+        instance: temperature
+        unit: unit.temperature.celsius
+      hooks:
+        state:
+          url: https://lipisin23.pythonanywhere.com/hook/sensor/temperature
+          method: GET
+          headers:
+            Authorization: Bearer SCP-CLOCK-0612
+            Content-Type: application/json
+    - type: devices.properties.float
+      retrievable: true
+      parameters:
+        instance: illumination
+        unit: unit.illumination.lux
+      hooks:
+        state:
+          url: https://lipisin23.pythonanywhere.com/hook/sensor/illumination
+          method: GET
+          headers:
+            Authorization: Bearer SCP-CLOCK-0612
+            Content-Type: application/json
+  device_info:
+    manufacturer: SCP-DIY
+    model: SCP-CLOCK-SENSOR
+    hw_version: "1.0"
+    sw_version: "1.0"

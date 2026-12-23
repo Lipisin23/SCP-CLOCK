@@ -1,0 +1,6 @@
+{
+  "wqtt_host": "m1.wqtt.ru",
+  "wqtt_port": "1883",
+  "wqtt_user": "YOUR_WQTT_USER",
+  "wqtt_pass": "YOUR_WQTT_PASSWORD"
+}

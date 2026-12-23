@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Личные настройки с паролями и локальные состояния
+simulator/sim_settings.json
+portal_debugger/debug_nvs.json
+server/clock_state.json
+
+# Сборка / IDE
+build/
+.vscode/
+.DS_Store
+Thumbs.db
